@@ -1,0 +1,157 @@
+{
+  "moods": {
+    "happy": {
+      "songs": [
+        "Happy - Pharrell Williams",
+        "Walking On Sunshine - Katrina & The Waves",
+        "Good as Hell - Lizzo",
+        "Can't Stop The Feeling - Justin Timberlake",
+        "Zingaat - Ajay-Atul",
+        "Dil Dhadakne Do - Priyanka Chopra",
+        "Uptown Funk - Mark Ronson ft. Bruno Mars",
+        "Don't Worry Be Happy - Bobby McFerrin",
+        "Best Day of My Life - American Authors",
+        "Levitating - Dua Lipa",
+        "Badtameez Dil - Benny Dayal",
+        "Senorita - Shawn Mendes & Camila Cabello"
+      ],
+      "movies": [
+        "The Grand Budapest Hotel",
+        "Amélie",
+        "Paddington",
+        "3 Idiots",
+        "The Intouchables",
+        "La La Land",
+        "Coco",
+        "Zindagi Na Milegi Dobara",
+        "The Secret Life of Walter Mitty"
+      ]
+    },
+    "sad": {
+      "songs": [
+        "Someone Like You - Adele",
+        "Fix You - Coldplay",
+        "The Night We Met - Lord Huron",
+        "Tum Hi Ho - Arijit Singh",
+        "Channa Mereya - Arijit Singh",
+        "Skinny Love - Bon Iver",
+        "La Vie En Rose - Édith Piaf",
+        "All I Want - Kodaline",
+        "Let Her Go - Passenger",
+        "Say Something - A Great Big World",
+        "Tera Ban Jaunga - Akhil Sachdeva",
+        "Ae Dil Hai Mushkil - Arijit Singh"
+      ],
+      "movies": [
+        "Manchester by the Sea",
+        "Blue Valentine",
+        "Her",
+        "Eternal Sunshine of the Spotless Mind",
+        "Taare Zameen Par",
+        "The Pursuit of Happyness",
+        "A Star is Born",
+        "Marriage Story"
+      ]
+    },
+    "relaxed": {
+      "songs": [
+        "Weightless - Marconi Union",
+        "Sunset Lover - Petit Biscuit",
+        "River Flows in You - Yiruma",
+        "Agar Tum Saath Ho - Alka Yagnik",
+        "Tum Se Hi - Mohit Chauhan",
+        "Clair de Lune - Debussy",
+        "Holocene - Bon Iver",
+        "Banana Pancakes - Jack Johnson",
+        "Better Together - Jack Johnson",
+        "Sunday Morning - Maroon 5",
+        "Kun Faya Kun - A.R. Rahman",
+        "Tum Ho - Mohit Chauhan"
+      ],
+      "movies": [
+        "Lost in Translation",
+        "Before Sunrise",
+        "Paterson",
+        "My Neighbor Totoro",
+        "Dil Chahta Hai",
+        "Midnight in Paris",
+        "Chef",
+        "The Secret Life of Walter Mitty"
+      ]
+    },
+    "excited": {
+      "songs": [
+        "Don't Stop Me Now - Queen",
+        "Wake Me Up - Avicii",
+        "Eye of the Tiger - Survivor",
+        "Jai Ho - A. R. Rahman",
+        "Malhari - Vishal Dadlani",
+        "Gasolina - Daddy Yankee",
+        "Uptown Funk - Mark Ronson",
+        "Thunder - Imagine Dragons",
+        "Roar - Katy Perry",
+        "Titanium - David Guetta ft. Sia",
+        "Ghungroo - Arijit Singh & Shilpa Rao",
+        "Apna Time Aayega - Ranveer Singh"
+      ],
+      "movies": [
+        "Mad Max: Fury Road",
+        "Baby Driver",
+        "Inception",
+        "The Matrix",
+        "Dhoom 3",
+        "War",
+        "John Wick",
+        "Edge of Tomorrow",
+        "Kingsman: The Secret Service"
+      ]
+    },
+    "angry": {
+      "songs": [
+        "Break Stuff - Limp Bizkit",
+        "Killing In The Name - Rage Against The Machine",
+        "You Oughta Know - Alanis Morissette",
+        "Khoon Chala - Mohit Chauhan",
+        "Bhaag DK Bose - Ram Sampath",
+        "Sabotage - Beastie Boys",
+        "In The End - Linkin Park",
+        "Smells Like Teen Spirit - Nirvana",
+        "Enter Sandman - Metallica",
+        "Apna Time Aayega - Ranveer Singh",
+        "Sultan - Vishal Dadlani"
+      ],
+      "movies": [
+        "Fight Club",
+        "Oldboy",
+        "Taxi Driver",
+        "Whiplash",
+        "Gangs of Wasseypur",
+        "John Wick",
+        "Kill Bill: Vol. 1",
+        "V for Vendetta"
+      ]
+    }
+  },
+  "textTraining": [
+    {"text":"I feel so happy and upbeat","label":"happy"},
+    {"text":"Life is great and I feel joyful","label":"happy"},
+    {"text":"I'm cheerful and energetic today","label":"happy"},
+    {"text":"Everything is wonderful and bright","label":"happy"},
+    {"text":"I am really sad and lonely","label":"sad"},
+    {"text":"I miss someone and I'm crying","label":"sad"},
+    {"text":"Feeling down and melancholic","label":"sad"},
+    {"text":"I'm heartbroken and depressed","label":"sad"},
+    {"text":"I am calm and relaxed","label":"relaxed"},
+    {"text":"I want peace and a slow afternoon","label":"relaxed"},
+    {"text":"Feeling peaceful and serene","label":"relaxed"},
+    {"text":"I'm chill and comfortable","label":"relaxed"},
+    {"text":"I'm hyped and energetic","label":"excited"},
+    {"text":"I feel thrilled and pumped","label":"excited"},
+    {"text":"So much energy and excitement","label":"excited"},
+    {"text":"I'm restless and ready for action","label":"excited"},
+    {"text":"I'm furious and annoyed","label":"angry"},
+    {"text":"Everything makes me angry","label":"angry"},
+    {"text":"Feeling frustrated and mad","label":"angry"},
+    {"text":"I'm irritated and want to scream","label":"angry"}
+  ]
+}

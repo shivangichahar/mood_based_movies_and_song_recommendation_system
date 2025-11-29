@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MoodMatch — AI-Powered Entertainment</title>
+  <link rel="stylesheet" href="styles_new.css" />
+  <link rel="stylesheet" href="styles_enhanced.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="container">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-brand">
+        <span class="nav-logo">🎭</span>
+        <span class="nav-title">MoodMatch</span>
+      </div>
+      <div class="nav-actions">
+        <button id="historyBtn" class="nav-btn" title="Mood History">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">History</span>
+        </button>
+        <button id="favoritesBtn" class="nav-btn" title="Favorites">
+          <span class="nav-icon">⭐</span>
+          <span class="nav-label">Favorites</span>
+          <span id="favCount" class="badge-count hidden">0</span>
+        </button>
+        <button id="statsBtn" class="nav-btn" title="Statistics">
+          <span class="nav-icon">📈</span>
+          <span class="nav-label">Stats</span>
+        </button>
+        <button id="settingsBtn" class="nav-btn" title="Settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </div>
+    </nav>
+
+    <header>
+      <div class="header-animation">
+        <div class="header-emoji-group">
+          <span class="emoji-float">🎭</span>
+          <span class="emoji-float">🎵</span>
+          <span class="emoji-float">🎬</span>
+          <span class="emoji-float">✨</span>
+        </div>
+      </div>
+      
+      <p class="tagline">Your AI-Powered Mood Detective 🤖</p>
+      <p class="subtitle">Discover perfect songs and movies tailored to your emotions in real-time</p>
+      <div class="features-badges">
+        <span class="badge pulse">🧠 AI-Powered</span>
+        <span class="badge pulse" style="animation-delay: 0.2s">🌍 Multi-Language</span>
+        <span class="badge pulse" style="animation-delay: 0.4s">🎬 Live APIs</span>
+        <span class="badge pulse" style="animation-delay: 0.6s">⚡ Real-time</span>
+        <span class="badge pulse" style="animation-delay: 0.8s">🎤 Voice Input</span>
+        <span class="badge pulse" style="animation-delay: 1s">💾 Smart Save</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="questions">
+        <div class="section-header">
+          <h2>📝 Tell Us About Your Vibe</h2>
+          <p class="section-subtitle">Answer these quick questions to help our AI understand your mood</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="questions-grid">
+          <div class="question card-hover" data-q="1">
+            <label>1️⃣ How are you spending your time right now?</label>
+            <div class="options">
+              <button data-score="relaxed" class="option-btn">
+                <span class="emoji">📖</span>
+                <span class="text">Reading / Chilling</span>
+              </button>
+              <button data-score="happy" class="option-btn">
+                <span class="emoji">👥</span>
+                <span class="text">With Friends</span>
+              </button>
+              <button data-score="sad" class="option-btn">
+                <span class="emoji">🤔</span>
+                <span class="text">Thinking Alone</span>
+              </button>
+              <button data-score="excited" class="option-btn">
+                <span class="emoji">🚀</span>
+                <span class="text">Going Out</span>
+              </button>
+              <button data-score="angry" class="option-btn">
+                <span class="emoji">😤</span>
+                <span class="text">Frustrated</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="question card-hover" data-q="2">
+            <label>2️⃣ Pick a color that resonates with you:</label>
+            <div class="options color-options">
+              <button data-score="happy" class="color-btn yellow">
+                <span class="color-circle"></span>
+                <span class="text">Yellow</span>
+              </button>
+              <button data-score="relaxed" class="color-btn blue">
+                <span class="color-circle"></span>
+                <span class="text">Blue</span>
+              </button>
+              <button data-score="sad" class="color-btn gray">
+                <span class="color-circle"></span>
+                <span class="text">Gray</span>
+              </button>
+              <button data-score="excited" class="color-btn orange">
+                <span class="color-circle"></span>
+                <span class="text">Orange</span>
+              </button>
+              <button data-score="angry" class="color-btn red">
+                <span class="color-circle"></span>
+                <span class="text">Red</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="question card-hover" data-q="3">
+            <label>3️⃣ Choose your preferred tempo:</label>
+            <div class="options">
+              <button data-score="relaxed" class="option-btn">
+                <span class="emoji">🐌</span>
+                <span class="text">Slow</span>
+              </button>
+              <button data-score="happy" class="option-btn">
+                <span class="emoji">🚶</span>
+                <span class="text">Mid</span>
+              </button>
+              <button data-score="excited" class="option-btn">
+                <span class="emoji">🏃</span>
+                <span class="text">Fast</span>
+              </button>
+              <button data-score="angry" class="option-btn">
+                <span class="emoji">⚡</span>
+                <span class="text">Punchy</span>
+              </button>
+              <button data-score="sad" class="option-btn">
+                <span class="emoji">🎹</span>
+                <span class="text">Sparse</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="question card-hover" data-q="4">
+            <label>4️⃣ What kind of story appeals to you?</label>
+            <div class="options">
+              <button data-score="relaxed" class="option-btn">
+                <span class="emoji">☕</span>
+                <span class="text">Cozy Life</span>
+              </button>
+              <button data-score="happy" class="option-btn">
+                <span class="emoji">😄</span>
+                <span class="text">Comedy</span>
+              </button>
+              <button data-score="sad" class="option-btn">
+                <span class="emoji">💔</span>
+                <span class="text">Drama</span>
+              </button>
+              <button data-score="excited" class="option-btn">
+                <span class="emoji">🎢</span>
+                <span class="text">Adventure</span>
+              </button>
+              <button data-score="angry" class="option-btn">
+                <span class="emoji">⚔️</span>
+                <span class="text">Action</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="question card-hover" data-q="5">
+            <label>5️⃣ What's your energy level right now?</label>
+            <div class="options">
+              <button data-score="sad" class="option-btn">
+                <span class="emoji">🪫</span>
+                <span class="text">Drained</span>
+              </button>
+              <button data-score="relaxed" class="option-btn">
+                <span class="emoji">🔋</span>
+                <span class="text">Calm</span>
+              </button>
+              <button data-score="happy" class="option-btn">
+                <span class="emoji">🔋🔋</span>
+                <span class="text">Good</span>
+              </button>
+              <button data-score="excited" class="option-btn">
+                <span class="emoji">⚡</span>
+                <span class="text">Energized</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="question card-hover" data-q="6">
+            <label>6️⃣ What weather matches your mood?</label>
+            <div class="options">
+              <button data-score="happy" class="option-btn">
+                <span class="emoji">☀️</span>
+                <span class="text">Sunny</span>
+              </button>
+              <button data-score="relaxed" class="option-btn">
+                <span class="emoji">🌤️</span>
+                <span class="text">Partly Cloudy</span>
+              </button>
+              <button data-score="sad" class="option-btn">
+                <span class="emoji">🌧️</span>
+                <span class="text">Rainy</span>
+              </button>
+              <button data-score="angry" class="option-btn">
+                <span class="emoji">⛈️</span>
+                <span class="text">Stormy</span>
+              </button>
+              <button data-score="excited" class="option-btn">
+                <span class="emoji">🌈</span>
+                <span class="text">Rainbow</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="question card-hover" data-q="7">
+            <label>7️⃣ How social are you feeling?</label>
+            <div class="options">
+              <button data-score="sad" class="option-btn">
+                <span class="emoji">🚪</span>
+                <span class="text">Alone Time</span>
+              </button>
+              <button data-score="relaxed" class="option-btn">
+                <span class="emoji">👤</span>
+                <span class="text">Solo Vibe</span>
+              </button>
+              <button data-score="happy" class="option-btn">
+                <span class="emoji">👥</span>
+                <span class="text">Small Group</span>
+              </button>
+              <button data-score="excited" class="option-btn">
+                <span class="emoji">👨‍👩‍👧‍👦</span>
+                <span class="text">Big Crowd</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="question card-hover text-input-card">
+          <label>8️⃣ Or tell us how you're feeling in your own words:</label>
+          <div class="voice-input-wrapper">
+            <textarea id="moodText" placeholder="E.g. 'I feel restless and energized' or 'I'm peaceful and relaxed' 💭"
+              maxlength="200"></textarea>
+            <button id="voiceInputBtn" class="voice-btn" title="Voice Input">
+              <span class="voice-icon">🎤</span>
+            </button>
+          </div>
+          <div class="char-count"><span id="charCount">0</span>/200</div>
+        </div>
+
+        <div class="controls-section">
+          <!-- Language selector removed (feature disabled) -->
+          <div class="action-btns">
+            <button id="analyze" class="btn-primary">
+              <span class="btn-icon">🔍</span>
+              <span class="btn-text">Analyze My Mood</span>
+            </button>
+            <button id="detectMood" class="btn-primary">
+              <span class="btn-icon">📷</span>
+              <span class="btn-text">Detect Mood from Camera</span>
+            </button>
+            <button id="reset" class="btn-secondary">
+              <span class="btn-icon">🔄</span>
+              <span class="btn-text">Reset</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="hidden">
+        <div class="results-header">
+          <div class="mood-badge-large">
+            <span id="moodEmoji" class="mood-emoji-big"></span>
+            <h2>Your mood: <span id="moodName"></span></h2>
+          </div>
+          <div id="moodInsight" class="mood-insight"></div>
+          <button id="shareBtn" class="btn-share">
+            <span class="btn-icon">🔗</span>
+            <span class="btn-text">Share Results</span>
+          </button>
+        </div>
+
+        <!-- AI Analysis Dashboard removed per user request -->
+
+        <div class="filters-section">
+          <button id="toggleFilters" class="btn-filter">
+            <span class="btn-icon">🔧</span>
+            <span class="btn-text">Advanced Filters</span>
+          </button>
+          <div id="filtersPanel" class="filters-panel hidden">
+            <div class="filter-group">
+              <label>🎬 Movie Genre:</label>
+              <select id="genreFilter">
+                <option value="all">All Genres</option>
+                <option value="action">Action</option>
+                <option value="comedy">Comedy</option>
+                <option value="drama">Drama</option>
+                <option value="romance">Romance</option>
+                <option value="thriller">Thriller</option>
+                <option value="sci-fi">Sci-Fi</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>📅 Year Range:</label>
+              <select id="yearFilter">
+                <option value="all">All Years</option>
+                <option value="2020s">2020s</option>
+                <option value="2010s">2010s</option>
+                <option value="2000s">2000s</option>
+                <option value="1990s">1990s</option>
+                <option value="classic">Before 1990</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>⭐ Min Rating:</label>
+              <select id="ratingFilter">
+                <option value="0">Any Rating</option>
+                <option value="7">7.0+</option>
+                <option value="8">8.0+</option>
+                <option value="9">9.0+</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="movies">🎬 Movies</button>
+          <button class="tab-btn" data-tab="songs">🎵 Songs</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+          <div class="spinner"></div>
+          <p>Fetching recommendations from APIs...</p>
+        </div>
+
+        <div class="tab-content active" id="moviesTab">
+          <div id="movieList" class="media-grid"></div>
+        </div>
+
+        <div class="tab-content" id="songsTab">
+          <div id="songList" class="media-list"></div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="suggestMovie" class="btn-suggest">
+            <span class="btn-icon">🎲</span>
+            <span class="btn-text">Random Movie Pick</span>
+          </button>
+          <button id="exportData" class="btn-export">
+            <span class="btn-icon">💾</span>
+            <span class="btn-text">Export Data</span>
+          </button>
+          <button id="back" class="btn-back">
+            <span class="btn-icon">←</span>
+            <span class="btn-text">Back to Questions</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- All Modals -->
+      <div id="movieModal" class="hidden modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-content movie-modal">
+          <button class="modal-close" aria-label="Close">✕</button>
+          <div class="movie-modal-content">
+            <div class="movie-poster-section">
+              <img id="modalPoster" src="" alt="Movie Poster"
+                onerror="this.src='https://via.placeholder.com/300x450?text=No+Poster'" />
+            </div>
+            <div class="movie-info-section">
+              <h3 id="modalTitle"></h3>
+              <div class="movie-meta">
+                <span id="modalYear"></span>
+                <span id="modalRating"></span>
+                <span id="modalRuntime"></span>
+              </div>
+              <div class="movie-genre" id="modalGenre"></div>
+              <p class="movie-plot" id="modalPlot"></p>
+              <div class="movie-details">
+                <p><strong>Director:</strong> <span id="modalDirector"></span></p>
+                <p><strong>Cast:</strong> <span id="modalActors"></span></p>
+                <p><strong>Language:</strong> <span id="modalLang"></span></p>
+              </div>
+              <div class="movie-ratings" id="modalRatings"></div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="addToFavorites" class="btn-primary">
+              <span class="btn-icon">⭐</span>
+              <span class="btn-text">Add to Favorites</span>
+            </button>
+            <button id="modalOk" class="btn-primary">Got it! 👍</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="youtubeModal" class="hidden modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-content youtube-modal">
+          <button class="modal-close" aria-label="Close">✕</button>
+          <div id="youtubePlayerContainer"></div>
+          <div class="modal-actions">
+            <button id="youtubeModalOk" class="btn-primary">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="webcamModal" class="hidden modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-content webcam-modal">
+          <button class="modal-close" aria-label="Close">✕</button>
+          <h3>Detect Your Mood from Camera</h3>
+
+          <div class="webcam-view">
+            <video id="webcamVideo" autoplay muted></video>
+          </div>
+
+          <div id="moodResult"></div>
+
+          <div class="webcam-controls">
+            <span id="cameraStatus" class="camera-status">Initializing camera...</span>
+            <button id="retryDetection" class="btn-secondary">Retake Scan</button>
+          </div>
+
+          <div class="modal-actions">
+            <button id="webcamModalOk" class="btn-secondary">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="favoritesModal" class="hidden modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-content favorites-modal">
+          <button class="modal-close" aria-label="Close">✕</button>
+          <h3>⭐ Favorites</h3>
+          <div class="favorites-tabs">
+            <button class="fav-tab-btn active" data-tab="fav-movies">Movies</button>
+            <button class="fav-tab-btn" data-tab="fav-songs">Songs</button>
+          </div>
+          <div id="favMoviesContent" class="fav-content active"></div>
+          <div id="favSongsContent" class="fav-content hidden"></div>
+          <div class="modal-actions">
+            <button id="favoritesModalOk" class="btn-primary">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="historyModal" class="hidden modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-content history-modal">
+          <button class="modal-close" aria-label="Close">✕</button>
+          <h3>🕘 Mood History</h3>
+          <div id="historyContent" class="history-content"></div>
+          <div class="modal-actions">
+            <button id="clearHistory" class="btn-secondary">Clear History</button>
+            <button id="historyModalOk" class="btn-primary">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="statsModal" class="hidden modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-content stats-modal">
+          <button class="modal-close" aria-label="Close">✕</button>
+          <h3>📈 Your Statistics</h3>
+          <div id="statsContent" class="stats-content"></div>
+          <div class="modal-actions">
+            <button id="statsModalOk" class="btn-primary">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="settingsModal" class="hidden modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-content settings-modal">
+          <button class="modal-close" aria-label="Close">✕</button>
+          <h3>⚙️ Settings</h3>
+          <div class="settings-content">
+              <div class="setting-group">
+                <label for="themeSelect">🎨 Theme:</label>
+                <select id="themeSelect" aria-label="Theme selection">
+                <option value="dark">Dark (Default)</option>
+                <option value="purple">Purple Dream</option>
+                  <option value="blue">Ocean Blue</option>
+                  <option value="green">Forest Green</option>
+                </select>
+              </div>
+              <div class="setting-group">
+                <label for="notificationsToggle">🔔 Notifications:</label>
+                <input type="checkbox" id="notificationsToggle" checked />
+                <span>Enable notifications</span>
+              </div>
+              <div class="setting-group">
+                <label>💾 Data:</label>
+                <button id="importData" class="btn-secondary">Import Data</button>
+                <input type="file" id="importFile" accept=".json" />
+              </div>
+              <div class="setting-group">
+                <label>📺 YouTube Data API Key:</label>
+                <input id="youtubeApiKey" type="text" placeholder="Enter YouTube Data API Key (optional)" />
+                <small>Optional: add your YouTube Data API key to enable embedded playback of best-match videos.</small>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button id="settingsModalOk" class="btn-primary">Save & Close</button>
+            </div>
+          </div>
+        </div>
+    </main>
+
+    <footer>
+      <div class="footer-wave">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#gradient)"
+            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z">
+          </path>
+        </svg>
+      </div>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>🎭 About MoodMatch</h4>
+          <p>An AI-powered entertainment recommendation system that understands your emotions and suggests perfect
+            content using live APIs.</p>
+        </div>
+        <div class="footer-section">
+          <h4>⚡ Features</h4>
+          <ul class="footer-list">
+            <li>🤖 Machine Learning (Naive Bayes)</li>
+            <li>🌍 Multi-Language Support</li>
+            <li>🎵 Dynamic Song Recommendations</li>
+            <li>⚡ Real-time Analysis</li>
+            <li>🎤 Voice Input Support</li>
+            <li>⭐ Favorites & History</li>
+            <li>📊 Advanced Analytics</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>🎯 Mood Categories</h4>
+          <ul class="footer-list">
+            <li>😊 Happy • 😢 Sad</li>
+            <li>😌 Relaxed • 🤩 Excited</li>
+            <li>😠 Angry</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>🤖 <strong>AI-Powered Mood Detection</strong> — Naive Bayes ML + Multi-factor Analysis + Live API Integration
+        </p>
+        <p class="footer-credit">Made with ❤️ and ☕ | © 2025 MoodMatch</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.min.js"></script>
+  <script src="app_new.js"></script>
+  <script src="app_enhanced.js"></script>
+</body>
+
+</html>
