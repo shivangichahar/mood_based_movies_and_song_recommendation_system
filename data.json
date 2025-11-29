@@ -13,7 +13,10 @@
         "Best Day of My Life - American Authors",
         "Levitating - Dua Lipa",
         "Badtameez Dil - Benny Dayal",
-        "Senorita - Shawn Mendes & Camila Cabello"
+        "Senorita - Shawn Mendes & Camila Cabello",
+        "Jai Ho - A. R. Rahman",
+        "Despacito - Luis Fonsi & Daddy Yankee",
+        "Zinda - Siddharth Mahadevan"
       ],
       "movies": [
         "The Grand Budapest Hotel",
@@ -24,7 +27,12 @@
         "La La Land",
         "Coco",
         "Zindagi Na Milegi Dobara",
-        "The Secret Life of Walter Mitty"
+        "The Secret Life of Walter Mitty",
+        "Spirited Away",
+        "Parasite",
+        "Pan's Labyrinth",
+        "Cinema Paradiso",
+        "Rang De Basanti"
       ]
     },
     "sad": {
@@ -40,7 +48,8 @@
         "Let Her Go - Passenger",
         "Say Something - A Great Big World",
         "Tera Ban Jaunga - Akhil Sachdeva",
-        "Ae Dil Hai Mushkil - Arijit Singh"
+        "Ae Dil Hai Mushkil - Arijit Singh",
+        "Je Suis Malade - Serge Lama"
       ],
       "movies": [
         "Manchester by the Sea",
@@ -50,7 +59,10 @@
         "Taare Zameen Par",
         "The Pursuit of Happyness",
         "A Star is Born",
-        "Marriage Story"
+        "Marriage Story",
+        "A Separation",
+        "The Lives of Others",
+        "Grave of the Fireflies"
       ]
     },
     "relaxed": {
@@ -66,7 +78,8 @@
         "Better Together - Jack Johnson",
         "Sunday Morning - Maroon 5",
         "Kun Faya Kun - A.R. Rahman",
-        "Tum Ho - Mohit Chauhan"
+        "Tum Ho - Mohit Chauhan",
+        "La Mer - Charles Trenet"
       ],
       "movies": [
         "Lost in Translation",
@@ -76,7 +89,9 @@
         "Dil Chahta Hai",
         "Midnight in Paris",
         "Chef",
-        "The Secret Life of Walter Mitty"
+        "The Secret Life of Walter Mitty",
+        "The Lunchbox",
+        "Kiki's Delivery Service"
       ]
     },
     "excited": {
@@ -92,7 +107,8 @@
         "Roar - Katy Perry",
         "Titanium - David Guetta ft. Sia",
         "Ghungroo - Arijit Singh & Shilpa Rao",
-        "Apna Time Aayega - Ranveer Singh"
+        "Apna Time Aayega - Ranveer Singh",
+        "Jai Jai Shivshankar - Vishal & Sheykhar"
       ],
       "movies": [
         "Mad Max: Fury Road",
@@ -103,7 +119,9 @@
         "War",
         "John Wick",
         "Edge of Tomorrow",
-        "Kingsman: The Secret Service"
+        "Kingsman: The Secret Service",
+        "Baahubali: The Beginning",
+        "RRR"
       ]
     },
     "angry": {
