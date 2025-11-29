@@ -601,10 +601,30 @@ async function fetchMovies(mood) {
     const localMovies = localData.moods[mood].movies || [];
     movieList.innerHTML = '';
 
-    currentMovies = localMovies;
+    // Normalize movie entries: support both string titles and full objects
+    const normalizedMovies = localMovies.map(m => {
+        if (typeof m === 'string') {
+            return {
+                Title: m,
+                Poster: 'https://via.placeholder.com/200x280?text=' + encodeURIComponent(m),
+                Year: '',
+                imdbRating: 'N/A',
+                Rated: 'N/A',
+                Runtime: 'N/A',
+                Genre: 'N/A',
+                Plot: '',
+                Director: 'N/A',
+                Actors: 'N/A',
+                Language: 'Various'
+            };
+        }
+        return m;
+    });
 
-    if (localMovies.length > 0) {
-        localMovies.forEach((movie, index) => {
+    currentMovies = normalizedMovies;
+
+    if (normalizedMovies.length > 0) {
+        normalizedMovies.forEach((movie, index) => {
             setTimeout(() => {
                 const card = createMovieCard(movie);
                 movieList.appendChild(card);
@@ -619,7 +639,7 @@ async function fetchMovies(mood) {
                 firstCard.setAttribute('tabindex', '0');
                 firstCard.focus();
             }
-        }, Math.max(300, localMovies.length * 90 + 80));
+        }, Math.max(300, normalizedMovies.length * 90 + 80));
     } else {
         movieList.innerHTML = '<p style="text-align:center;padding:40px;color:#636e72;font-size:1.1rem;">⚠️ No local movies available for this mood.</p>';
     }
@@ -708,7 +728,20 @@ function displaySongs(mood) {
     songList.innerHTML = '';
 
     // Show all songs for the selected mood (language filtering removed)
-    const songs = localData.moods[mood].songs || [];
+    const rawSongs = localData.moods[mood].songs || [];
+    // Normalize songs: support "Title - Artist" strings or objects
+    const songs = rawSongs.map(s => {
+        if (typeof s === 'string') {
+            const parts = s.split(' - ');
+            return {
+                title: parts[0].trim(),
+                artist: (parts[1] || '').trim(),
+                lang: 'Various'
+            };
+        }
+        return s;
+    });
+
     songs.forEach((song, idx) => {
         const item = createSongItem(song, idx);
         songList.appendChild(item);
@@ -725,9 +758,9 @@ function createSongItem(song, index) {
     <div class="song-icon">🎵</div>
     <div class="song-details">
       <div class="song-title">${song.title}</div>
-      <div class="song-artist">${song.artist}</div>
+            <div class="song-artist">${song.artist || ''}</div>
     </div>
-    <div class="song-lang">${song.lang}</div>
+        ${song.lang ? `<div class="song-lang">${song.lang}</div>` : ''}
   `;
     item.setAttribute('data-title', song.title);
     item.setAttribute('data-artist', song.artist);
